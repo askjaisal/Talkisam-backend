@@ -40,8 +40,7 @@ to another role causes the seed to stop without changing that account. The
 password must be at least 12 characters.
 
 The Mongoose model is named `Admin` and supports both `super_admin` and
-`admin` roles. It remains mapped to the existing `users` collection so the
-seeded account stays available.
+`admin` roles. Documents are stored in the `admins` collection.
 
 ## Authentication
 
