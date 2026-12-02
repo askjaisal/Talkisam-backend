@@ -1,5 +1,8 @@
 const authCookieName = 'talkisam_access'
-const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+const allowedOrigins = (
+  process.env.CLIENT_ORIGIN ||
+  'http://localhost:5173,https://talkisam-erp.vercel.app'
+)
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean)
