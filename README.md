@@ -49,6 +49,7 @@ The Mongoose model is named `Admin` and supports both `super_admin` and
   public user profile.
 - `GET /api/auth/me` returns the authenticated user.
 - `POST /api/auth/logout` clears the cookie.
+- `GET /api/admins` returns the admin list and requires a super-admin session.
 - `POST /api/admins` creates an admin and requires a super-admin session.
   Supply `{ "name": "...", "email": "...", "password": "..." }`.
 

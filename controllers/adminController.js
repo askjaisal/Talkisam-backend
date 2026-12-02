@@ -3,6 +3,24 @@ import Admin from '../models/Admin.js'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+export async function listAdmins(_request, response) {
+  const admins = await Admin.find()
+    .select('name email role isActive createdAt')
+    .sort({ createdAt: -1 })
+    .lean()
+
+  return response.json({
+    admins: admins.map((admin) => ({
+      id: admin._id.toString(),
+      name: admin.name,
+      email: admin.email,
+      role: admin.role,
+      isActive: admin.isActive,
+      createdAt: admin.createdAt,
+    })),
+  })
+}
+
 export async function createAdmin(request, response) {
   const name = typeof request.body?.name === 'string'
     ? request.body.name.trim()
